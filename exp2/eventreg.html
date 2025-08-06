@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Register</title>
+  <style>
+  body {
+    font-family: sans-serif;padding: 20px;background: #eee;
+       }
+  form, #res {
+    max-width: 400px;margin: auto;background: #fff;padding: 15px;border-radius: 5px;
+             }
+  input, textarea {
+    width: 100%;margin: 6px 0;padding: 6px;
+                  }
+  button {
+    margin: 10px 5px 0 0;padding: 6px 12px;
+         }
+  img {
+    width: 90px;margin: 6px 10px 0 0;border: 1px solid #ccc;
+      }
+  label {
+    display: inline-block;margin-right: 15px;
+        }
+  label input[type="radio"] {
+    margin-right: 6px;
+  }
+</style>
+</head>
+
+<body>
+<center><h2>Registration Form</h2></center>
+<form id="form">
+  <input name="firstName" placeholder="First Name*" required>
+  <input name="lastName" placeholder="Last Name*" required>
+  <input name="fatherName" placeholder="Father's Name*" required>
+  <input name="motherName" placeholder="Mother's Name*" required>
+  <input type="date" name="dob" required>
+  
+  <label><input type="radio" name="gender" value="Male" required> Male</label>
+  <label><input type="radio" name="gender" value="Female"> Female</label>
+  <label><input type="radio" name="gender" value="Other"> Other</label>
+  
+  <textarea name="address" placeholder="Address*" required></textarea>
+  <input name="education 10" placeholder="10th Details*" required>
+  <input name="education 12" placeholder="12th Details*" required>
+  <input type="email" name="email" placeholder="Email*" required>
+  <input type="tel" name="contact" placeholder="Contact (10 digits)*" pattern="\d{10}" required>
+  
+  <label>Upload Photo: <input type="file" name="photo" accept="image/*" required></label>
+  <label>Upload Signature: <input type="file" name="signature" accept="image/*" required></label>
+
+  
+  <button type="submit">Submit</button>
+  <button type="reset">Reset</button>
+</form>
+
+<div id="res" style="display:none;">
+  <h3>Submitted Data</h3>
+  <pre id="out"></pre>
+  <p>Photo:</p><img id="photo"><p>Signature:</p><img id="sign">
+  <br><button onclick="newForm()">New</button>
+</div>
+
+<script>
+const f=form,r=res,o=out,p=photo,s=sign;
+f.onsubmit=e=>{
+  e.preventDefault();
+  if(!f.checkValidity())return f.reportValidity();
+  let t='';
+  for(const[k,v]of new FormData(f))if(k!='photo'&&k!='signature')t+=k+': '+v+'\n';
+  o.textContent=t;
+  ['photo','signature'].forEach(n=>{
+    const file=f[n].files[0];
+    if(file){
+      const R=new FileReader();
+      R.onload=e=>(n=='photo'?p:s).src=e.target.result;
+      R.readAsDataURL(file);
+    }
+  });
+  f.style.display='none';r.style.display='block';
+}
+function newForm(){
+  f.reset();
+  f.style.display='block';r.style.display='none';
+  p.src=s.src='';
+}
+</script>
+</body>
+</html>
